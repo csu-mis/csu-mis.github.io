@@ -11,6 +11,7 @@ import {
   type Category,
 } from '../../lib/announcements';
 import { url } from '../../lib/url';
+import { toPhrases } from '../../lib/phrases';
 import { useTranslations } from '../../i18n';
 
 export const getStaticPaths = (async () => {
@@ -60,7 +61,9 @@ const hasToc = headings.filter((h) => h.depth === 2).length >= 3;
           }
         </div>
 
-        <h1 class="post-title">{title}</h1>
+        <h1 class="post-title">
+          {toPhrases(title).map((phrase) => <span class="phrase">{phrase}</span>)}
+        </h1>
         <p class="post-summary">{summary}</p>
         <p class="post-author">{t.announcements.author}：{author}</p>
       </div>

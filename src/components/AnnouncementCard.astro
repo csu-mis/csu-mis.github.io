@@ -4,6 +4,7 @@ import { formatDate, isoDate } from '../lib/announcements';
 import { useTranslations } from '../i18n';
 import Icon from './Icon.astro';
 import { url } from '../lib/url';
+import { toPhrases } from '../lib/phrases';
 
 interface Props {
   entry: Announcement;
@@ -33,7 +34,9 @@ const href = url(`/announcements/${entry.id}`);
 
   <h3 class="announcement__title">
     {/* 整張卡片可點擊，但焦點與語意仍在連結上 */}
-    <a href={href} class="announcement__link">{title}</a>
+    <a href={href} class="announcement__link">
+      {toPhrases(title).map((phrase) => <span class="phrase">{phrase}</span>)}
+    </a>
   </h3>
 
   <p class="announcement__summary">{summary}</p>

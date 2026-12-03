@@ -130,6 +130,11 @@ h4 {
   text-wrap: balance;
 }
 
+/* 詞組內不換行，只在詞與詞之間斷行（見 src/lib/phrases.ts） */
+.phrase {
+  white-space: nowrap;
+}
+
 p {
   text-wrap: pretty;
 }
