@@ -1066,6 +1066,24 @@
   }
 }
 
+/* 校園活動報名：學校系統的卡片輪播。
+   寬度超過約 990px 時對方會一次塞 6 張卡、文字擠成一團，因此限寬到 2 張大卡的寬度；
+   2 張卡時內容高約 422px，固定高度避免出現捲軸 */
+.campus-events__frame {
+  max-inline-size: 56rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.campus-events__frame iframe {
+  display: block;
+  width: 100%;
+  height: 27rem;
+  border: 0;
+}
+
 /* --------------------------------------------------------------------------
    404 頁（404.astro）
    -------------------------------------------------------------------------- */

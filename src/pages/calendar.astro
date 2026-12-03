@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { calendar } from '../lib/site';
 import { useTranslations } from '../i18n';
+import { toPhrases } from '../lib/phrases';
 
 const t = useTranslations();
 
@@ -17,6 +18,17 @@ const desktopSrc = `https://calendar.google.com/calendar/embed?${embedParams}`;
 const mobileParams = new URLSearchParams(embedParams);
 mobileParams.set('mode', 'AGENDA');
 const mobileSrc = `https://calendar.google.com/calendar/embed?${mobileParams}`;
+
+// 學校活動報名系統提供的卡片嵌入頁；資料由對方頁面自行載入，我們只能整頁嵌入
+const eventsParams = new URLSearchParams({
+  SearchUnit: calendar.events.unit,
+  SearchType: '-1',
+  SearchTag: '-1',
+  under: '1',
+  quantity: String(calendar.events.quantity),
+});
+const eventsSrc = `https://event.csu.edu.tw/Front/IframeEventCard?${eventsParams}`;
+
 const calendars = [
   { id: 'department', src: calendar.src, label: t.calendar.department },
   { id: 'association', src: calendar.associationSrc, label: t.calendar.association },
@@ -81,6 +93,35 @@ const calendars = [
         <div class="calendar-embed__frame calendar-embed__frame--mobile">
           <iframe src={mobileSrc} title={t.calendar.department} loading="lazy"></iframe>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="campus-events" aria-labelledby="campus-events-heading">
+    <div class="container section--tight section--flush-top">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Campus Events</p>
+          <h2 id="campus-events-heading" class="section-title">{t.calendar.eventsTitle}</h2>
+          <p class="section-lead">
+            {toPhrases(t.calendar.eventsLead).map((phrase) => <span class="phrase">{phrase}</span>)}
+          </p>
+        </div>
+        <a
+          class="button button--secondary section-head__cta"
+          href={calendar.events.portal}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.calendar.eventsOpen}
+          <Icon name="arrow-right" size={18} />
+          <span class="visually-hidden">{t.common.externalLink}</span>
+        </a>
+      </div>
+
+      <!-- iframe 內容屬於學校網站，無法得知是否有活動，因此空的時候會留白，靠上方說明與連結補足 -->
+      <div class="campus-events__frame">
+        <iframe src={eventsSrc} title={t.calendar.eventsFrameTitle} loading="lazy" scrolling="no"></iframe>
       </div>
     </div>
   </section>

@@ -74,7 +74,11 @@
     "department": "系上行事曆",
     "association": "系學會行事曆",
     "selectCalendar": "選擇行事曆",
-    "openInGoogle": "在 Google 日曆開啟"
+    "openInGoogle": "在 Google 日曆開啟",
+    "eventsTitle": "校園活動報名",
+    "eventsLead": "本系開放報名中的校園活動，沒有卡片代表目前沒有活動。",
+    "eventsFrameTitle": "校園活動報名卡片",
+    "eventsOpen": "前往活動報名系統"
   },
   "about": {
     "title": "關於系學會",
