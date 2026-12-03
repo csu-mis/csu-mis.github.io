@@ -16,7 +16,23 @@ export function toPhrases(text: string): string[] {
       phrases.push(segment);
     }
   }
-  return joinNumbers(phrases);
+  return joinSingles(joinNumbers(phrases));
+}
+
+/** 斷詞切出的單字（中、的、才…）黏到前一組，避免「報名 / 中的活動」這種斷法 */
+function joinSingles(phrases: string[]): string[] {
+  const out: string[] = [];
+  for (const phrase of phrases) {
+    const prev = out.at(-1);
+    // 只計算文字本身，「中…」「用：」這類帶標點的單字也算
+    const letters = phrase.replace(/[^\p{L}\p{N}]/gu, '');
+    if (prev !== undefined && letters.length === 1 && !/\s$/.test(prev)) {
+      out[out.length - 1] = prev + phrase;
+    } else {
+      out.push(phrase);
+    }
+  }
+  return out;
 }
 
 /** 數字與前後的單字（第、屆、月…）合為一組，例：「第 25 屆」不拆開 */
