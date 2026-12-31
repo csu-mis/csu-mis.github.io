@@ -1,11 +1,13 @@
 ---
-// 順序即層疊順序：設計權杖與基礎 → 元件 → 頁面。
+// 順序即層疊順序：設計權杖與基礎 → 元件 → 頁面 → 手機版覆寫。
 // 不用 CSS @import，因為 @import 只能放在檔首，會讓被匯入檔的優先級低於本檔規則。
 import '../styles/global.css';
 import '../styles/components.css';
 import '../styles/pages.css';
+import '../styles/mobile.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BottomNav from '../components/BottomNav.astro';
 import { site, pageTitle } from '../lib/site';
 import { useTranslations, defaultLang } from '../i18n';
 import { url } from '../lib/url';
@@ -93,6 +95,7 @@ const fullTitle = pageTitle(title);
       <slot />
     </main>
     <Footer />
+    <BottomNav />
 
     <script>
       // 捲動進場效果。無 JS 時內容仍完整顯示（.reveal 預設隱藏僅在 JS 執行後才有意義，

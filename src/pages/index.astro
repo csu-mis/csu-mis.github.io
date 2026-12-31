@@ -10,6 +10,7 @@ import { url } from '../lib/url';
 
 const t = useTranslations();
 const latest = (await getPublishedAnnouncements()).slice(0, 3);
+const instagram = site.social.find((item) => item.icon === 'instagram');
 
 type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
 ---
@@ -59,7 +60,7 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
 
       {
         latest.length > 0 ? (
-          <div class="grid grid--3 reveal">
+          <div class="grid grid--3 latest-list reveal">
             {latest.map((entry) => (
               <AnnouncementCard entry={entry} />
             ))}
@@ -106,10 +107,25 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
           <h2 class="cta__title">{t.home.ctaTitle}</h2>
           <p class="cta__lead">{t.home.ctaLead}</p>
         </div>
-        <a class="button button--primary" href={url("/about") + "#contact"}>
+        <a class="button button--primary cta__button" href={url("/about") + "#contact"}>
           {t.home.ctaButton}
           <Icon name="arrow-right" size={18} />
         </a>
+        {/* 手機版改成直接寄信、私訊 IG，少一次跳頁 */}
+        <div class="cta__quick">
+          <a class="button button--primary" href={`mailto:${site.contact.email}`}>
+            <Icon name="mail" size={18} />
+            {t.home.ctaEmail}
+          </a>
+          {
+            instagram && (
+              <a class="button button--secondary" href={instagram.url} target="_blank" rel="noopener noreferrer">
+                <Icon name="instagram" size={18} />
+                {t.home.ctaInstagram}
+              </a>
+            )
+          }
+        </div>
       </div>
     </div>
   </section>

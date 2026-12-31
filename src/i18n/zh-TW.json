@@ -9,7 +9,15 @@
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單",
     "skipToContent": "跳至主要內容",
-    "documents": "文件專區"
+    "documents": "文件專區",
+    "officersShort": "幹部",
+    "more": "更多",
+    "bottomNav": "分頁導覽",
+    "moreTitle": "更多",
+    "contactTitle": "聯絡我們",
+    "close": "關閉",
+    "documentsDesc": "章程、辦法與作業規範",
+    "aboutDesc": "使命、組織架構、常見問題"
   },
   "home": {
     "eyebrow": "CSU MIS Student Association",
@@ -30,7 +38,9 @@
     "highlightsLead": "系學會全年運作的兩個主要面向。",
     "ctaTitle": "有問題想找系學會？",
     "ctaLead": "不論是活動報名、課務疑問，還是想加入我們，都歡迎直接聯絡。",
-    "ctaButton": "聯絡我們"
+    "ctaButton": "聯絡我們",
+    "ctaEmail": "寄 Email",
+    "ctaInstagram": "私訊 IG"
   },
   "announcements": {
     "title": "公告",

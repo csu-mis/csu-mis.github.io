@@ -1,0 +1,656 @@
+/* ==========================================================================
+   手機版覆寫
+   放在最後載入，只用 max-width 斷點，桌機版面完全不受影響。
+   - 820px 以下：底部分頁列取代漢堡選單（與桌機導覽隱藏的斷點一致）
+   - 640px 以下：手機版面收斂（頁首、公告列表、幹部小卡、首頁）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   底部分頁列與「更多」面板
+   -------------------------------------------------------------------------- */
+.bottom-nav,
+.more-sheet {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --bottom-nav-height: 64px;
+  }
+
+  /* 內容最後一段不能被分頁列蓋住 */
+  body {
+    padding-block-end: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    padding-block-end: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--color-border-soft);
+  }
+
+  .bottom-nav__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bottom-nav__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: var(--bottom-nav-height);
+    padding: 0;
+    appearance: none;
+    background: none;
+    border: none;
+    color: var(--color-muted-foreground);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--duration) var(--ease);
+  }
+
+  .bottom-nav__tab:hover,
+  .bottom-nav__tab.is-active {
+    color: var(--color-primary);
+  }
+
+  .bottom-nav__tab.is-active {
+    font-weight: 700;
+  }
+
+  .bottom-nav__tab.is-active svg {
+    stroke-width: 2.2;
+  }
+
+  /* 「更多」面板：從底部滑上來，貼在分頁列上方 */
+  .more-sheet {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    visibility: hidden;
+    transition: visibility 300ms var(--ease);
+  }
+
+  .more-sheet.is-open {
+    visibility: visible;
+  }
+
+  .more-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: rgba(15, 23, 42, 0.4);
+    opacity: 0;
+    transition: opacity 300ms var(--ease);
+  }
+
+  .more-sheet.is-open .more-sheet__backdrop {
+    opacity: 1;
+  }
+
+  .more-sheet__panel {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - var(--bottom-nav-height) - 72px);
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    background: var(--color-background);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(16px);
+    opacity: 0;
+    transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+  }
+
+  .more-sheet.is-open .more-sheet__panel {
+    transform: none;
+    opacity: 1;
+  }
+
+  .more-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: var(--space-3);
+  }
+
+  .more-sheet__title {
+    font-size: var(--text-2xl);
+    color: var(--color-primary);
+  }
+
+  .more-sheet__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-muted-foreground);
+  }
+
+  .more-sheet__eyebrow {
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+  }
+
+  .more-sheet__group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .more-sheet__group li + li {
+    border-top: 1px solid var(--color-border-soft);
+  }
+
+  .more-sheet__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+
+  a.more-sheet__row:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .more-sheet__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .more-sheet__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .more-sheet__label {
+    font-size: var(--text-base);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .more-sheet__desc {
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+
+  .more-sheet__chevron {
+    flex: none;
+    color: var(--color-border);
+  }
+
+  /* 有底部分頁列後，頁尾的「回到頂端」類浮動按鈕要讓位（目前無），
+     頁尾本身只留品牌、精簡導覽與版權 */
+  .footer {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .footer__grid > .footer__col:not(nav) {
+    display: none;
+  }
+
+  .footer__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .footer__logo {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+
+  .footer__name {
+    font-size: var(--text-base);
+  }
+
+  .footer__meta {
+    flex-basis: 100%;
+    margin: 0;
+    padding-inline-start: calc(36px + var(--space-3));
+    font-size: var(--text-xs);
+  }
+
+  .footer__brand > .footer__name {
+    flex: 1;
+  }
+
+  .footer .footer__title {
+    display: none;
+  }
+
+  .footer__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--space-3);
+  }
+
+  .footer__list a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer__bottom {
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .more-sheet,
+  .more-sheet__backdrop,
+  .more-sheet__panel {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   手機版面收斂
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .brand__logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand__name {
+    font-size: 1rem;
+  }
+
+  /* 區塊與頁首留白約減半 */
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .section--tight {
+    padding-block: var(--space-6);
+  }
+
+  /* 與下方 .cta-section 相接，維持原本不疊加的規則 */
+  .highlights {
+    padding-block-end: 0;
+  }
+
+  .page-header {
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  .page-header h1 {
+    margin-block-start: var(--space-1);
+    font-size: 1.75rem;
+  }
+
+  .page-header p:not(.eyebrow) {
+    font-size: var(--text-sm);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-lead {
+    font-size: var(--text-sm);
+  }
+
+  /* 區塊標題列：「查看全部」改成右上角的文字連結 */
+  .section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+
+  .section-head .section-lead {
+    display: none;
+  }
+
+  .section-head__cta {
+    flex: none;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    border: none;
+    background: none;
+    box-shadow: none;
+    font-size: var(--text-sm);
+  }
+
+  /* ---------- 首頁 Hero ---------- */
+  .hero {
+    padding-block-start: var(--space-8);
+  }
+
+  .hero__inner {
+    padding-block-end: var(--space-8);
+  }
+
+  .hero__eyebrow {
+    font-size: 11px;
+  }
+
+  .hero__title {
+    margin-block-start: var(--space-3);
+    font-size: 1.85rem;
+  }
+
+  .hero__lead {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-block-start: var(--space-6);
+  }
+
+  .hero__actions .button {
+    justify-content: center;
+    padding-inline: var(--space-2);
+  }
+
+  /* ---------- 公告：卡片改成相連的緊湊列表 ---------- */
+  .announcements-grid,
+  .latest-list {
+    gap: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .announcements-grid > .announcement,
+  .latest-list > .announcement {
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .announcements-grid > .announcement + .announcement,
+  .latest-list > .announcement + .announcement {
+    border-top: 1px solid var(--color-border-soft);
+  }
+
+  .announcements-grid > .announcement:hover,
+  .announcements-grid > .announcement:focus-within,
+  .latest-list > .announcement:hover,
+  .latest-list > .announcement:focus-within {
+    transform: none;
+    box-shadow: none;
+    background: var(--color-primary-soft);
+  }
+
+  .announcement__meta .announcement__date {
+    margin-inline-start: 0;
+  }
+
+  .announcement__title {
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .announcement__summary {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* 整列可點，不需要「閱讀全文」 */
+  .announcement__more {
+    display: none;
+  }
+
+  /* 首頁只看標題，摘要留給公告頁 */
+  .latest-list .announcement__summary {
+    display: none;
+  }
+
+  /* 分類列：拿掉外框底色，膠囊單列橫滑並在捲動時固定在頂端 */
+  .chip-bar-page {
+    padding-block-start: 0;
+  }
+
+  .chip-bar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 20;
+    margin-inline: calc(var(--space-4) * -1);
+    margin-block-end: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    background: color-mix(in srgb, var(--color-background) 94%, transparent);
+    backdrop-filter: blur(12px);
+    border: none;
+    border-bottom: 1px solid var(--color-border-soft);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .chip-bar__label {
+    padding-inline: 0;
+    font-size: var(--text-xs);
+  }
+
+  .chip-bar__action {
+    min-height: 36px;
+    padding-inline: 0;
+    font-size: var(--text-xs);
+  }
+
+  .chip-bar__item {
+    min-height: 36px;
+    padding-inline: var(--space-3);
+    font-size: 0.8125rem;
+  }
+
+  /* ---------- 首頁：我們在做什麼、聯絡區 ---------- */
+  .highlights__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .highlight {
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .highlight__title {
+    font-size: var(--text-base);
+  }
+
+  .highlight__desc {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .cta-section {
+    padding-block: var(--space-8);
+  }
+
+  .cta {
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-4);
+    border-inline-start-width: 1px;
+  }
+
+  .cta__title {
+    font-size: var(--text-xl);
+  }
+
+  .cta__lead {
+    font-size: var(--text-sm);
+  }
+
+  .cta__button {
+    display: none;
+  }
+
+  .cta__quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .cta__quick .button {
+    justify-content: center;
+    padding-inline: var(--space-2);
+  }
+
+  /* ---------- 幹部：兩欄橫式小卡 ---------- */
+  .roster__meta {
+    margin-block-end: var(--space-4);
+  }
+
+  .dept {
+    gap: var(--space-2);
+  }
+
+  .dept + .dept {
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
+  }
+
+  .dept__head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+  }
+
+  .dept__name {
+    font-size: var(--text-lg);
+  }
+
+  .dept__name::before {
+    display: none;
+  }
+
+  .dept__desc,
+  .dept__count {
+    font-size: var(--text-xs);
+  }
+
+  .officers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .officer {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--space-3);
+    row-gap: 0;
+    align-items: center;
+    align-content: start;
+    padding: var(--space-3);
+    text-align: start;
+  }
+
+  .officer__avatar,
+  .officer--featured .officer__avatar {
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .officer__name,
+  .officer--featured .officer__name {
+    font-size: var(--text-base);
+  }
+
+  .officer__role {
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+  }
+
+  .officer__intern {
+    font-size: 10px;
+  }
+
+  .officer__bio {
+    grid-column: 1 / -1;
+  }
+
+  .officer__link {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    min-height: 36px;
+    margin-block-start: var(--space-2);
+    padding-inline: var(--space-2);
+    border-top: 1px solid var(--color-border-soft);
+    border-radius: 0 0 var(--radius) var(--radius);
+    font-size: var(--text-xs);
+  }
+}
+
+/* 桌機不顯示手機專用的聯絡捷徑 */
+@media (min-width: 641px) {
+  .cta__quick {
+    display: none;
+  }
+}
