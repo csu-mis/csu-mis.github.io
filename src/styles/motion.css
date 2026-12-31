@@ -33,13 +33,13 @@ html.intro-play .intro {
   cursor: pointer;
 }
 .intro__stage { display: grid; justify-items: center; gap: var(--space-5); }
-.intro__logo-wrap { width: min(46vmin, 340px); will-change: transform; }
+.intro__logo-wrap { width: min(46vmin, 340px); color: #fff; will-change: transform; }
 .intro__logo { width: 100%; height: auto; overflow: visible; }
 .intro__logo [data-part] { transform-box: fill-box; transform-origin: center; }
 html.intro-play .intro__logo [data-part] { opacity: 0; }
 .intro__outline path {
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 2.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

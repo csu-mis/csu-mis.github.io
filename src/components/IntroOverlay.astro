@@ -115,6 +115,8 @@ import MisLogo from './MisLogo.astro';
             },
           ], { duration: 900, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' })
         : wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+      // 落地時系徽從白色轉成 hero 的寶藍
+      wrap.animate([{ color: '#ffffff' }, { color: '#1f3fd6' }], { duration: 700, delay: 200, easing: 'ease', fill: 'forwards' });
       overlay.animate([{ backgroundColor: 'rgba(31,63,214,1)' }, { backgroundColor: 'rgba(31,63,214,0)' }], { duration: 800, delay: 250, easing: 'ease', fill: 'forwards' });
       overlay.querySelectorAll('.intro__text, .intro__bar, .intro__skip').forEach((el) =>
         el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' })
