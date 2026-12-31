@@ -559,7 +559,7 @@
     padding-inline: var(--space-2);
   }
 
-  /* ---------- 幹部：兩欄橫式小卡 ---------- */
+  /* ---------- 幹部：每組一張清單 ---------- */
   .roster__meta {
     margin-block-end: var(--space-4);
   }
@@ -593,25 +593,43 @@
     font-size: var(--text-xs);
   }
 
+  /* 每個組別一張清單、一人一列：頭像｜姓名＋職位/班級｜IG 按鈕。
+     單人組別也是整列，不會留半邊空白。 */
   .officers-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 
-  .officer {
+  .officers-grid > .officer {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 44px auto minmax(0, 1fr) 44px;
+    grid-template-areas:
+      'avatar name role link'
+      'avatar grade grade link'
+      'bio bio bio bio';
     column-gap: var(--space-3);
-    row-gap: 0;
+    row-gap: 2px;
     align-items: center;
-    align-content: start;
-    padding: var(--space-3);
+    height: auto;
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     text-align: start;
+  }
+
+  .officers-grid > .officer + .officer {
+    border-top: 1px solid var(--color-border-soft);
   }
 
   .officer__avatar,
   .officer--featured .officer__avatar {
-    grid-row: 1 / span 3;
+    grid-area: avatar;
     width: 44px;
     height: 44px;
     margin: 0;
@@ -620,31 +638,58 @@
 
   .officer__name,
   .officer--featured .officer__name {
+    grid-area: name;
+    align-self: end;
     font-size: var(--text-base);
+    line-height: 1.3;
   }
 
   .officer__role {
+    grid-area: role;
+    align-self: end;
     gap: var(--space-1);
     font-size: var(--text-xs);
+    line-height: 1.6;
   }
 
   .officer__intern {
     font-size: 10px;
   }
 
-  .officer__bio {
-    grid-column: 1 / -1;
+  .officer__grade {
+    grid-area: grade;
+    align-self: start;
+    line-height: 1.4;
   }
 
-  .officer__link {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    min-height: 36px;
+  .officer__bio {
+    grid-area: bio;
     margin-block-start: var(--space-2);
-    padding-inline: var(--space-2);
-    border-top: 1px solid var(--color-border-soft);
-    border-radius: 0 0 var(--radius) var(--radius);
-    font-size: var(--text-xs);
+  }
+
+  /* IG 只留圖示按鈕，帳號文字改給螢幕閱讀器 */
+  .officer__link {
+    grid-area: link;
+    width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .officer__link svg {
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .officer__link > span:not(.visually-hidden) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
