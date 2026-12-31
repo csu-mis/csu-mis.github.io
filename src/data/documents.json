@@ -59,73 +59,10 @@
     "sourcePath": "辦法/辦公室使用規則.md"
   },
   {
-    "id": "reimbursement",
-    "title": "活動核銷流程",
-    "summary": "活動經費補助、核銷與會內結算流程。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/活動核銷流程.md"
-  },
-  {
-    "id": "receipts",
-    "title": "單據開立須知",
-    "summary": "單據開立與憑證準備事項。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/單據開立須知.md"
-  },
-  {
-    "id": "leave",
-    "title": "公假申請流程",
-    "summary": "參與活動的公假申請步驟。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/公假申請流程.md"
-  },
-  {
-    "id": "maintenance",
-    "title": "器材保養須知",
-    "summary": "器材定期檢查與保養方式。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/器材保養須知.md"
-  },
-  {
-    "id": "safety",
-    "title": "活動安全計畫指引",
-    "summary": "活動風險與突發事件的應對指引。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/活動安全計畫指引.md"
-  },
-  {
-    "id": "borrowing",
-    "title": "器材與場地借用流程",
-    "summary": "向學生會借器材、借用教室與場地的步驟。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/器材與場地借用流程.md"
-  },
-  {
-    "id": "minutes",
-    "title": "會議文書作業規範",
-    "summary": "開會通知、發文字號、簽到與會議紀錄的辦理方式。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/會議文書作業規範.md"
-  },
-  {
     "id": "dues",
     "title": "會費收取作業規範",
     "summary": "會費金額、收費方式與退費注意事項。",
     "category": "作業規範",
     "sourcePath": "作業規範/會費收取作業規範.md"
-  },
-  {
-    "id": "club-class",
-    "title": "社課辦理流程",
-    "summary": "社課規劃、場地、活動系統與時數發放流程。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/社課辦理流程.md"
-  },
-  {
-    "id": "design",
-    "title": "美宣作業規範",
-    "summary": "美宣時程、貼文格式與輸出規格。",
-    "category": "作業規範",
-    "sourcePath": "作業規範/美宣作業規範.md"
   }
 ]

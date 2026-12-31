@@ -47,14 +47,16 @@ export function selectDocuments(paths, manifest = []) {
     const category = documentCategory(path);
     if (!category || files.some((entry) => entry.sourcePath === path)) continue;
     if (category === '章程' && path !== charterPath) continue;
-    const overlay = manifest.find((entry) => [entry.sourcePath, ...(entry.aliases ?? [])].includes(path)) ?? {};
+    const overlay = manifest.find((entry) => [entry.sourcePath, ...(entry.aliases ?? [])].includes(path));
+    // 只公開 documents.json 列出的文件；章程一律公開。其餘作業規範屬幹部內部流程，不上架。
+    if (!overlay && category !== '章程') continue;
     files.push({
-      id: overlay.id || (category === '章程' ? 'rules' : fallbackId(path)),
-      title: overlay.title || path.replace(/\.md$/i, '').split('/').pop(),
-      summary: overlay.summary || '',
-      category: overlay.category || category,
+      id: overlay?.id || (category === '章程' ? 'rules' : fallbackId(path)),
+      title: overlay?.title || path.replace(/\.md$/i, '').split('/').pop(),
+      summary: overlay?.summary || '',
+      category: overlay?.category || category,
       sourcePath: path,
-      aliases: overlay.aliases,
+      aliases: overlay?.aliases,
     });
   }
   if (!files.some((entry) => entry.category === '章程')) throw new Error('GitHub 文件庫缺少組織章程，停止同步');
