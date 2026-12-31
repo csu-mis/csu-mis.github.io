@@ -33,14 +33,24 @@
   ],
   "highlights": [
     {
-      "icon": "calendar",
-      "title": "系上活動",
-      "description": "迎新、社課、系遊和AllPass糖——把大學生活變成值得記住的事。"
+      "icon": "sparkles",
+      "title": "玩在一起",
+      "description": "迎新、系遊、聖誕派對，還有考前的 AllPass 糖，大學回憶從這裡開始。"
     },
     {
       "icon": "users",
-      "title": "系上服務",
-      "description": "代表同學向系上反映需求，維護系學會空間與公共資源。"
+      "title": "認識更多人",
+      "description": "每學期都有社課，也會跟其他系合辦，不怕只認識同班同學。"
+    },
+    {
+      "icon": "help-circle",
+      "title": "有事找得到人",
+      "description": "借器材、請公假、選課有問題，平日中午來系學會辦公室，我們也會幫你向系上反映。"
+    },
+    {
+      "icon": "book",
+      "title": "系費看得見",
+      "description": "每個月公開收支，你繳的錢花在哪裡，網站上都查得到。"
     }
   ]
 }
