@@ -2,6 +2,7 @@
 import { site } from '../lib/site';
 import { useTranslations } from '../i18n';
 import { url } from '../lib/url';
+import MisLogo from './MisLogo.astro';
 
 const t = useTranslations();
 const { pathname } = Astro.url;
@@ -27,15 +28,7 @@ const isActive = (href: string) =>
 <header class="header" data-header>
   <div class="header__bar">
     <a href={home} class="brand" aria-label={`${site.name} 首頁`} data-brand>
-      <img
-        class="brand__logo"
-        src={url('/images/brand/mis-logo-black.svg')}
-        alt=""
-        width="40"
-        height="36"
-        decoding="async"
-        data-brand-logo
-      />
+      <MisLogo class="brand__logo" tight data-brand-logo />
       <span class="brand__text">
         <span class="brand__tag">{site.school}</span>
         <span class="brand__name">{site.shortName}</span>

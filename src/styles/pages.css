@@ -3,7 +3,7 @@
    白底黑字、寶藍做重點、卡其色做大色塊；不用漸層和發光。
    ========================================================================== */
 
-/* ---------- 首頁 hero：左邊文字，右邊直接放寶藍系徽 ---------- */
+/* ---------- 首頁 hero：左邊文字，右邊活動照片輪播 ---------- */
 .hero {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4.5rem);
   display: grid;
@@ -11,18 +11,35 @@
   gap: clamp(1.5rem, 5vw, 4.5rem);
   align-items: center;
 }
-.hero__school { font-weight: 700; color: var(--blue); }
+
 .hero__title { margin-top: var(--space-3); font-size: var(--text-hero); font-weight: 900; line-height: 1.08; letter-spacing: 0.01em; color: var(--ink); }
 .hero__line { display: block; }
 .hero__lead { margin-top: var(--space-5); max-width: 30em; font-size: var(--text-lg); color: var(--muted); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
-.hero__panel { display: grid; place-items: center; }
-.hero__logo { width: min(100%, 400px); height: auto; color: var(--blue); }
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; gap: var(--space-5); }
-  .hero__panel { order: -1; place-items: start; }
-  .hero__logo { width: 112px; }
+.hero__title { margin-top: 0; }
+
+/* 電腦版 hero 右側：活動照片輪播（淡入淡出），手機版隱藏 */
+.hero-gallery { margin: 0; }
+.hero-gallery__frame { position: relative; aspect-ratio: 5 / 4; border-radius: var(--radius-lg); overflow: hidden; background: var(--khaki-soft); }
+.hero-gallery__frame picture { display: contents; }
+.hero-gallery__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease); }
+.hero-gallery__frame img.is-active { opacity: 1; }
+.hero-gallery__caption { position: absolute; left: var(--space-4); bottom: var(--space-4); padding: 0.3rem 0.75rem; border-radius: var(--radius); background: #fff; color: var(--ink); font-size: var(--text-sm); font-weight: 700; }
+.hero-gallery__controls { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.hero-gallery__dots { display: flex; gap: var(--space-1); }
+.hero-gallery__dot { width: 28px; height: 24px; display: grid; place-items: center; }
+.hero-gallery__dot::before { content: ''; width: 100%; height: 3px; background: var(--line-strong); transition: background var(--duration); }
+.hero-gallery__dot[aria-current='true']::before { background: var(--ink); }
+.hero-gallery__toggle { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--ink); }
+.hero-gallery__toggle:hover { background: var(--ink); color: #fff; }
+.hero-gallery__toggle .icon-play,
+.hero-gallery[data-paused='true'] .hero-gallery__toggle .icon-pause { display: none; }
+.hero-gallery[data-paused='true'] .hero-gallery__toggle .icon-play { display: block; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-gallery { display: none; }
 }
+@media (min-width: 901px) { .moments--mobile { display: none; } }
 @media (max-width: 480px) {
   .hero__actions .button { flex: 1 1 100%; }
 }

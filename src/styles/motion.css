@@ -18,9 +18,9 @@ html.intro-play [data-hero-in],
 html.intro-play .hero__line[data-hero-in] > span { animation-play-state: paused; }
 html.intro-play.intro-leaving [data-hero-in],
 html.intro-play.intro-leaving .hero__line[data-hero-in] > span { animation-play-state: running; }
-html.intro-play .hero__logo { opacity: 0; }
+html.intro-play .brand__logo { opacity: 0; }
 
-/* 開場動畫：寶藍底，白色系徽分段組合 */
+/* 開場動畫：白底黑色系徽分段組合，最後收進頁首 Logo */
 .intro { display: none; }
 html.intro-play .intro {
   display: grid;
@@ -28,12 +28,12 @@ html.intro-play .intro {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: var(--blue);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
   cursor: pointer;
 }
 .intro__stage { display: grid; justify-items: center; gap: var(--space-5); }
-.intro__logo-wrap { width: min(46vmin, 340px); color: #fff; will-change: transform; }
+.intro__logo-wrap { width: min(46vmin, 320px); color: var(--ink); will-change: transform; transform-origin: center; }
 .intro__logo { width: 100%; height: auto; overflow: visible; }
 .intro__logo [data-part] { transform-box: fill-box; transform-origin: center; }
 html.intro-play .intro__logo [data-part] { opacity: 0; }
@@ -46,20 +46,20 @@ html.intro-play .intro__logo [data-part] { opacity: 0; }
   vector-effect: non-scaling-stroke;
 }
 .intro__text { font-size: clamp(0.9rem, 3.4vw, 1.1rem); font-weight: 700; letter-spacing: 0.12em; opacity: 0; }
-.intro__bar { width: min(180px, 46vw); height: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
-.intro__bar i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.intro__bar { width: min(180px, 46vw); height: 3px; background: var(--line); overflow: hidden; }
+.intro__bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
 .intro__skip {
   position: absolute;
   right: clamp(1rem, 4vw, 2.5rem);
   bottom: calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-bottom));
   padding: 0.45rem 1rem;
   border-radius: var(--radius);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--ink);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
 }
-.intro__skip:hover { background: #fff; color: var(--blue); }
+.intro__skip:hover { background: var(--ink); color: #fff; }
 
 /* 換頁過場（跨文件 View Transitions；不支援的瀏覽器直接換頁）
    頁首、dock 固定不動，目前頁面的藍色底線會滑到新位置。 */

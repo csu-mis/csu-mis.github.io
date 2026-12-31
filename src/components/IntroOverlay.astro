@@ -1,7 +1,8 @@
 ---
 /**
- * 首頁開場動畫：系徽分三段組合（盾牌描線→填色、MIS 字母落下、緞帶展開），
- * 最後縮小飛進首頁 hero 的系徽位置。
+ * 首頁開場動畫：黑白色調。系徽分三段組合（盾牌描線→填色、MIS 字母落下、緞帶展開），
+ * 最後縮小收進頁首左上角的 Logo（[data-brand-logo]）。
+ * 系徽來源是 MisLogo.astro；換 Logo 時這裡不用改。
  * 每個分頁工作階段只播一次；網址加 ?intro 可重播；系統開啟「減少動態」時不播。
  * 是否播放由 BaseLayout <head> 的行內腳本決定（加上 html.intro-play），避免先閃出首頁。
  */
@@ -11,7 +12,7 @@ import MisLogo from './MisLogo.astro';
 <div class="intro" data-intro aria-hidden="true">
   <div class="intro__stage">
     <div class="intro__logo-wrap" data-intro-logo>
-      <MisLogo class="intro__logo" />
+      <MisLogo class="intro__logo" tight />
     </div>
     <p class="intro__text" data-intro-text>正修科技大學資訊管理系系學會</p>
     <div class="intro__bar"><i data-intro-bar></i></div>
@@ -36,8 +37,9 @@ import MisLogo from './MisLogo.astro';
 
     const wrap = overlay.querySelector<HTMLElement>('[data-intro-logo]')!;
     const svg = wrap.querySelector<SVGSVGElement>('svg')!;
-    const shield = svg.querySelector<SVGPathElement>('[data-part="shield"]')!;
-    const ribbon = svg.querySelector<SVGPathElement>('[data-part="ribbon"]')!;
+    const shield = svg.querySelector<SVGPathElement>('[data-part="shield"]');
+    const ribbon = svg.querySelector<SVGPathElement>('[data-part="ribbon"]');
+    const hasParts = Boolean(shield && ribbon);
     const letters = [...svg.querySelectorAll<SVGPathElement>('[data-part="mis"]')];
     const text = overlay.querySelector<HTMLElement>('[data-intro-text]')!;
     const bar = overlay.querySelector<HTMLElement>('[data-intro-bar]')!;
@@ -52,7 +54,7 @@ import MisLogo from './MisLogo.astro';
     // 盾牌與緞帶的輪廓：每段子路徑各自一條，才能同時描線
     const outline = document.createElementNS(NS, 'g');
     outline.setAttribute('class', 'intro__outline');
-    for (const source of [shield, ribbon]) {
+    for (const source of hasParts ? [shield!, ribbon!] : [...svg.querySelectorAll('path')]) {
       (source.getAttribute('d') ?? '').split(/(?=M)/).forEach((d) => {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
@@ -76,7 +78,9 @@ import MisLogo from './MisLogo.astro';
     );
     play(outline, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 * T, delay: 1500 * T });
 
-    play(shield, [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600 * T, delay: 800 * T, easing: 'ease-out' });
+    // 沒有拆部位的新 Logo：整個淡入
+    if (!hasParts) svg.querySelectorAll('path:not(.intro__outline path)').forEach((el) => play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 700 * T, delay: 900 * T, easing: 'ease-out' }));
+    if (shield) play(shield, [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600 * T, delay: 800 * T, easing: 'ease-out' });
 
     letters.forEach((letter, i) =>
       play(letter, [
@@ -85,7 +89,7 @@ import MisLogo from './MisLogo.astro';
       ], { duration: 750 * T, delay: (950 + i * 130) * T, easing: 'cubic-bezier(.34,1.56,.64,1)' })
     );
 
-    play(ribbon, [
+    if (ribbon) play(ribbon, [
       { transform: 'scaleX(0)', opacity: 0 },
       { transform: 'scaleX(1.06)', opacity: 1, offset: 0.7 },
       { transform: 'scaleX(1)', opacity: 1 },
@@ -102,11 +106,11 @@ import MisLogo from './MisLogo.astro';
     const exit = () => {
       if (done) return;
       done = true;
-      const target = document.getElementById('hero-logo');
+      const target = document.querySelector('[data-brand-logo]');
       const from = wrap.getBoundingClientRect();
       const to = target?.getBoundingClientRect();
       root.classList.add('intro-leaving');
-      // 飛到 hero 系徽的位置（FLIP）；找不到目標時原地淡出
+      // 收進頁首 Logo 的位置（FLIP）；找不到目標時原地淡出
       const flight = to && to.width > 0
         ? wrap.animate([
             { transform: 'translate(0,0) scale(1)' },
@@ -115,9 +119,7 @@ import MisLogo from './MisLogo.astro';
             },
           ], { duration: 900, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' })
         : wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
-      // 落地時系徽從白色轉成 hero 的寶藍
-      wrap.animate([{ color: '#ffffff' }, { color: '#1f3fd6' }], { duration: 700, delay: 200, easing: 'ease', fill: 'forwards' });
-      overlay.animate([{ backgroundColor: 'rgba(31,63,214,1)' }, { backgroundColor: 'rgba(31,63,214,0)' }], { duration: 800, delay: 250, easing: 'ease', fill: 'forwards' });
+      overlay.animate([{ backgroundColor: 'rgba(255,255,255,1)' }, { backgroundColor: 'rgba(255,255,255,0)' }], { duration: 700, delay: 300, easing: 'ease', fill: 'forwards' });
       overlay.querySelectorAll('.intro__text, .intro__bar, .intro__skip').forEach((el) =>
         el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' })
       );

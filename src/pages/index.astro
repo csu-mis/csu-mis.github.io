@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnnouncementCard from '../components/AnnouncementCard.astro';
 import Icon from '../components/Icon.astro';
-import MisLogo from '../components/MisLogo.astro';
+import HeroGallery from '../components/HeroGallery.astro';
 import IntroOverlay from '../components/IntroOverlay.astro';
 import { site, home } from '../lib/site';
 import { getPublishedAnnouncements } from '../lib/announcements';
@@ -21,10 +21,9 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
 <BaseLayout description={site.description} home>
   <IntroOverlay slot="intro" />
 
-  <!-- Hero：左邊文字，右邊藍色系徽面板（開場動畫的系徽會飛進這裡） -->
+  <!-- Hero：左邊文字，電腦版右邊是活動照片輪播（手機版不顯示，改看下面的活動照片） -->
   <section class="hero container">
     <div class="hero__copy">
-      <p class="hero__school" data-hero-in style="--d:0">{site.school}</p>
       <h1 class="hero__title">
         <span class="hero__line" data-hero-in style="--d:1"><span>資訊管理系</span></span>
         <span class="hero__line" data-hero-in style="--d:2"><span>系學會</span></span>
@@ -35,9 +34,7 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
         <a class="button button--secondary" href={url('/officers')}>{t.home.heroSecondaryCta}</a>
       </div>
     </div>
-    <div class="hero__panel">
-      <MisLogo class="hero__logo" id="hero-logo" title={`${site.shortName}系徽`} />
-    </div>
+    <HeroGallery />
   </section>
 
   <!-- 最新公告 -->
@@ -59,9 +56,9 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
     </div>
   </section>
 
-  <!-- 活動照片 -->
+  <!-- 活動照片：只在手機版顯示，電腦版已在 hero 右側輪播 -->
   {photos.length > 0 && (
-    <section class="section section--flush-top moments" aria-labelledby="moments-heading">
+    <section class="section section--flush-top moments moments--mobile" aria-labelledby="moments-heading">
       <div class="container">
         <div class="section-head">
           <h2 id="moments-heading" class="section-title">活動照片</h2>
@@ -87,7 +84,7 @@ type IconName = 'calendar' | 'book' | 'megaphone' | 'users';
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  loading={i < 2 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                 />
               </picture>

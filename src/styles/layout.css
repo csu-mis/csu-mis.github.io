@@ -137,14 +137,6 @@
 .footer__logo { width: 64px; margin-bottom: var(--space-4); }
 .footer__name { color: #fff; font-weight: 700; font-size: var(--text-lg); }
 .footer__meta { color: #9a9a9a; font-size: var(--text-sm); }
-.footer__replay {
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  margin-top: var(--space-5); padding: 0.35rem 0.85rem;
-  border-radius: var(--radius); border: 1px solid #555;
-  font-size: var(--text-xs); color: #d6d6d6;
-  transition: border-color var(--duration), color var(--duration);
-}
-.footer__replay:hover { color: #fff; border-color: #fff; }
 .footer__title { color: #fff; font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--space-4); }
 .footer__list { display: grid; gap: var(--space-2); font-size: var(--text-sm); }
 .footer__list a:hover, .footer__social-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; }
