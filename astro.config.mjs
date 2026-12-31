@@ -10,6 +10,21 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://csu-mis.github.io',
   trailingSlash: 'ignore',
+  // 公告網址縮短（2026-12-31）前的舊網址，IG 等處可能貼過，靜態建置會產生轉址頁。
+  redirects: {
+    '/announcements/2026-09-03-course-selection': '/announcements/115-1-course',
+    '/announcements/2026-09-03-new-web': '/announcements/new-site',
+    '/announcements/2026-09-29-1115th-club-time': '/announcements/115-1-club',
+    '/announcements/2026-09-29-115th-meeting': '/announcements/115-1-meeting',
+    '/announcements/2026-10-05-115th-officer-recruit': '/announcements/25-recruit',
+    '/announcements/2026-12-02-25th-second-officer-recruit': '/announcements/25-recruit-2',
+    '/announcements/2026-10-05-115-09-financial-report': '/announcements/115-09-finance',
+    '/announcements/2026-11-04-115-10-financial-report': '/announcements/115-10-finance',
+    '/announcements/2026-12-03-115-11-financial-report': '/announcements/115-11-finance',
+    '/announcements/2026-10-07-bettercsu-portal': '/announcements/bettercsu',
+    '/announcements/2026-10-07-csu-worksign': '/announcements/worksign',
+    '/announcements/2026-11-25-christmas-2026': '/announcements/115-1-xmas',
+  },
   i18n: {
     // 目前只啟用 zh-TW；未來要加英文版時，把 'en' 加進 locales 即可。
     defaultLocale: 'zh-TW',

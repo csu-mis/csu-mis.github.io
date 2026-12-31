@@ -4,11 +4,19 @@ import { glob, file } from 'astro/loaders';
 
 /**
  * 公告：直接在 src/content/announcements/ 放 .md 檔即可，
- * 檔名會成為網址（例如 2026-09-01-welcome.md -> /announcements/2026-09-01-welcome）。
+ * 檔名用「日期-短關鍵字」，方便資料夾依時間排序；網址會自動拿掉日期
+ * （例如 2026-12-03-115-11-finance.md -> /announcements/115-11-finance）。
+ * 關鍵字規則：學期活動「學年-學期-主題」、財報「學年-月-finance」、招募「屆-recruit」。
+ * 去掉日期後不能和其他公告重複。
  * frontmatter 欄位不符會在 build 階段直接報錯，不會默默上線。
  */
 const announcements = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/announcements' }),
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/announcements',
+    generateId: ({ entry }) =>
+      entry.replace(/\.mdx?$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''),
+  }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),

@@ -4,7 +4,7 @@ date: 2026-10-07
 category: 資源
 summary: 把訊息網的個人課表變成週課表，還能釘選常用功能、篩選歷年學分的 Chrome 擴充功能。
 author: 副會長
-tags: [訊息網, 課表, 擴充功能, 資源]
+tags: [訊息網, 課表, 擴充功能]
 pinned: false
 draft: false
 ---
