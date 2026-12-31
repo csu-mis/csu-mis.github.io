@@ -103,6 +103,18 @@
       "order": 2
     },
     {
+      "id": "pr-intern",
+      "name": "呂愷錡",
+      "role": "公關",
+      "department": "公關組",
+      "grade": "資管一甲",
+      "instagram": "fheufbcod",
+      "email": "1fa0e608b894561907d31e63fa0149ad2d7a1e9caa0407f37c213ab5412321e5",
+      "photo": "",
+      "order": 3,
+      "intern": true
+    },
+    {
       "id": "design",
       "name": "莊凈箎",
       "role": "美宣",
