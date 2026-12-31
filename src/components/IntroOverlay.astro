@@ -1,0 +1,156 @@
+---
+/**
+ * 首頁開場動畫：系徽分三段組合（盾牌描線→填色、MIS 字母落下、緞帶展開），
+ * 最後縮小飛進首頁 hero 的系徽位置。
+ * 每個分頁工作階段只播一次；網址加 ?intro 可重播；系統開啟「減少動態」時不播。
+ * 是否播放由 BaseLayout <head> 的行內腳本決定（加上 html.intro-play），避免先閃出首頁。
+ */
+import MisLogo from './MisLogo.astro';
+---
+
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__grid"></div>
+  <div class="intro__scan"></div>
+  <div class="intro__stage">
+    <div class="intro__logo-wrap" data-intro-logo>
+      <MisLogo class="intro__logo" />
+    </div>
+    <p class="intro__text" data-intro-text>CSU MIS STUDENT ASSOCIATION</p>
+    <div class="intro__bar"><i data-intro-bar></i></div>
+  </div>
+  <button type="button" class="intro__skip" data-intro-skip tabindex="-1">略過 ›</button>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const overlay = document.querySelector<HTMLElement>('[data-intro]');
+
+  function finish() {
+    root.classList.remove('intro-play');
+    root.classList.add('intro-done');
+    document.body.classList.remove('is-scroll-locked');
+    overlay?.remove();
+  }
+
+  if (overlay && root.classList.contains('intro-play')) {
+    try { sessionStorage.setItem('misIntroSeen', '1'); } catch { /* 無痕模式等情況忽略 */ }
+    document.body.classList.add('is-scroll-locked');
+
+    const wrap = overlay.querySelector<HTMLElement>('[data-intro-logo]')!;
+    const svg = wrap.querySelector<SVGSVGElement>('svg')!;
+    const shield = svg.querySelector<SVGPathElement>('[data-part="shield"]')!;
+    const ribbon = svg.querySelector<SVGPathElement>('[data-part="ribbon"]')!;
+    const letters = [...svg.querySelectorAll<SVGPathElement>('[data-part="mis"]')];
+    const text = overlay.querySelector<HTMLElement>('[data-intro-text]')!;
+    const bar = overlay.querySelector<HTMLElement>('[data-intro-bar]')!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const running: Animation[] = [];
+    const play = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
+      const a = el.animate(frames, { fill: 'both', ...opts });
+      running.push(a);
+      return a;
+    };
+
+    // 盾牌與緞帶的輪廓：每段子路徑各自一條，才能同時描線
+    const outline = document.createElementNS(NS, 'g');
+    outline.setAttribute('class', 'intro__outline');
+    for (const source of [shield, ribbon]) {
+      (source.getAttribute('d') ?? '').split(/(?=M)/).forEach((d) => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', '1');
+        outline.append(p);
+      });
+    }
+    svg.prepend(outline);
+    const strokes = [...outline.querySelectorAll('path')];
+
+    // 字幕解碼效果
+    const finalText = text.textContent ?? '';
+    const glyphs = '01<>/{}#$%&*+=?ABCDEFMIS';
+    let frame = 0;
+    const scramble = window.setInterval(() => {
+      frame++;
+      const revealed = Math.floor(frame / 2);
+      text.textContent = [...finalText]
+        .map((ch, i) => (ch === ' ' || i < revealed ? ch : glyphs[(Math.random() * glyphs.length) | 0]))
+        .join('');
+      if (revealed >= finalText.length) window.clearInterval(scramble);
+    }, 40);
+
+    const T = 0.9; // 整體速度倍率，調整時改這裡
+    play(bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 2200 * T, easing: 'cubic-bezier(.6,0,.2,1)' });
+    play(text, [{ opacity: 0, letterSpacing: '0.6em' }, { opacity: 1, letterSpacing: '0.32em' }], { duration: 900 * T, delay: 300 * T, easing: 'ease-out' });
+
+    strokes.forEach((p, i) =>
+      play(p, [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], {
+        duration: 900 * T,
+        delay: (Math.min(i, 20) * 12) * T,
+        easing: 'cubic-bezier(.65,0,.35,1)',
+      })
+    );
+    play(outline, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 * T, delay: 1500 * T });
+
+    play(shield, [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600 * T, delay: 800 * T, easing: 'ease-out' });
+
+    letters.forEach((letter, i) =>
+      play(letter, [
+        { transform: 'translateY(-520px) rotate(-18deg)', opacity: 0 },
+        { transform: 'translateY(0) rotate(0)', opacity: 1 },
+      ], { duration: 750 * T, delay: (950 + i * 130) * T, easing: 'cubic-bezier(.34,1.56,.64,1)' })
+    );
+
+    play(ribbon, [
+      { transform: 'scaleX(0)', opacity: 0 },
+      { transform: 'scaleX(1.06)', opacity: 1, offset: 0.7 },
+      { transform: 'scaleX(1)', opacity: 1 },
+    ], { duration: 700 * T, delay: 1350 * T, easing: 'cubic-bezier(.22,1,.36,1)' });
+
+    // 組合完成的閃光
+    play(wrap, [
+      { filter: 'drop-shadow(0 0 0 rgba(124,92,255,0))' },
+      { filter: 'drop-shadow(0 0 40px rgba(124,92,255,.95))', offset: 0.4 },
+      { filter: 'drop-shadow(0 0 18px rgba(34,211,238,.5))' },
+    ], { duration: 900 * T, delay: 1900 * T });
+
+    let done = false;
+    const exit = () => {
+      if (done) return;
+      done = true;
+      window.clearInterval(scramble);
+      text.textContent = finalText;
+      const target = document.getElementById('hero-logo');
+      const from = wrap.getBoundingClientRect();
+      const to = target?.getBoundingClientRect();
+      root.classList.add('intro-leaving');
+      // 飛到 hero 系徽的位置（FLIP）；找不到目標時原地淡出
+      const flight = to && to.width > 0
+        ? wrap.animate([
+            { transform: 'translate(0,0) scale(1)' },
+            {
+              transform: `translate(${to.left + to.width / 2 - (from.left + from.width / 2)}px, ${to.top + to.height / 2 - (from.top + from.height / 2)}px) scale(${to.width / from.width})`,
+            },
+          ], { duration: 900, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' })
+        : wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+      overlay.animate([{ backgroundColor: 'rgba(6,7,13,1)' }, { backgroundColor: 'rgba(6,7,13,0)' }], { duration: 800, delay: 250, easing: 'ease', fill: 'forwards' });
+      overlay.querySelectorAll('.intro__grid, .intro__scan, .intro__text, .intro__bar, .intro__skip').forEach((el) =>
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' })
+      );
+      flight.finished.then(finish, finish);
+    };
+
+    const skip = () => {
+      running.forEach((a) => a.finish());
+      exit();
+    };
+
+    window.setTimeout(exit, 2600 * T);
+    overlay.querySelector('[data-intro-skip]')?.addEventListener('click', skip);
+    overlay.addEventListener('click', skip);
+    window.addEventListener('keydown', skip, { once: true });
+    // 保險：無論如何 6 秒後收掉
+    window.setTimeout(finish, 6000);
+  } else {
+    overlay?.remove();
+  }
+</script>

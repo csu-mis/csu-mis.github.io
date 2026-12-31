@@ -1,7 +1,7 @@
 ---
 /**
- * 手機底部分頁列（820px 以下才顯示，與桌機導覽隱藏的斷點一致）。
- * 常用的四頁直接放在拇指範圍內；其餘頁面與聯絡方式收進「更多」面板。
+ * 行動版（860px 以下）：底部浮動 dock ＋ 全螢幕選單。
+ * dock 放最常用的四頁，第五顆「選單」開全螢幕選單，列出全部頁面與聯絡方式。
  */
 import { site } from '../lib/site';
 import { useTranslations } from '../i18n';
@@ -19,11 +19,14 @@ const tabs = [
   { href: url('/officers'), label: t.nav.officersShort, icon: 'users' },
 ] as const;
 
-const moreLinks = [
-  { href: url('/documents'), label: t.nav.documents, desc: t.nav.documentsDesc, icon: 'book' },
-  { href: url('/about'), label: t.nav.about, desc: t.nav.aboutDesc, icon: 'help-circle' },
-  { href: url('/rss.xml'), label: t.announcements.rss, desc: '', icon: 'rss' },
-] as const;
+const menuLinks = [
+  { href: home, label: t.nav.home, en: 'Home' },
+  { href: url('/announcements'), label: t.nav.announcements, en: 'News' },
+  { href: url('/calendar'), label: t.nav.calendar, en: 'Calendar' },
+  { href: url('/officers'), label: t.nav.officers, en: 'Team' },
+  { href: url('/documents'), label: t.nav.documents, en: 'Docs' },
+  { href: url('/about'), label: t.nav.about, en: 'About' },
+];
 
 const instagram = site.social.find((item) => item.icon === 'instagram');
 
@@ -32,21 +35,20 @@ const isActive = (href: string) =>
     ? pathname.replace(/\/$/, '') === home.replace(/\/$/, '')
     : pathname.startsWith(href);
 
-// 「更多」裡的頁面被選到時，讓「更多」分頁呈現選取狀態
-const moreActive = moreLinks.some((link) => isActive(link.href));
+const menuActive = [url('/documents'), url('/about')].some(isActive);
 ---
 
-<nav class="bottom-nav" aria-label={t.nav.bottomNav} data-bottom-nav>
-  <ul class="bottom-nav__list">
+<nav class="dock" aria-label={t.nav.bottomNav} data-dock>
+  <ul class="dock__list">
     {
       tabs.map((tab) => (
         <li>
           <a
             href={tab.href}
-            class:list={['bottom-nav__tab', { 'is-active': isActive(tab.href) }]}
+            class:list={['dock__tab', { 'is-active': isActive(tab.href) }]}
             aria-current={isActive(tab.href) ? 'page' : undefined}
           >
-            <Icon name={tab.icon} size={22} />
+            <Icon name={tab.icon} size={21} />
             <span>{tab.label}</span>
           </a>
         </li>
@@ -55,125 +57,95 @@ const moreActive = moreLinks.some((link) => isActive(link.href));
     <li>
       <button
         type="button"
-        class:list={['bottom-nav__tab', { 'is-active': moreActive }]}
+        class:list={['dock__tab', { 'is-active': menuActive }]}
         aria-expanded="false"
-        aria-controls="more-sheet"
-        data-more-toggle
+        aria-controls="site-menu"
+        data-menu-toggle
       >
-        <Icon name="more" size={22} />
-        <span>{t.nav.more}</span>
+        <span class="dock__burger" aria-hidden="true"><i></i><i></i></span>
+        <span>{t.nav.menu}</span>
       </button>
     </li>
   </ul>
 </nav>
 
-<div class="more-sheet" id="more-sheet" data-more-sheet inert>
-  <button type="button" class="more-sheet__backdrop" tabindex="-1" aria-label={t.nav.close} data-more-close></button>
-  <div class="more-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="more-sheet-title">
-    <div class="more-sheet__head">
-      <h2 id="more-sheet-title" class="more-sheet__title">{t.nav.moreTitle}</h2>
-      <button type="button" class="more-sheet__close" aria-label={t.nav.close} data-more-close>
-        <Icon name="close" size={20} />
+<div class="menu" id="site-menu" data-menu inert role="dialog" aria-modal="true" aria-label={t.nav.menu}>
+  <div class="menu__inner">
+    <div class="menu__head">
+      <p class="menu__eyebrow">// Menu</p>
+      <button type="button" class="menu__close" aria-label={t.nav.close} data-menu-close>
+        <Icon name="close" size={22} />
       </button>
     </div>
-
-    <ul class="more-sheet__group">
+    <ol class="menu__list">
       {
-        moreLinks.map((link) => (
-          <li>
+        menuLinks.map((link, i) => (
+          <li style={`--i:${i}`}>
             <a
               href={link.href}
-              class="more-sheet__row"
+              class="menu__link"
               aria-current={isActive(link.href) ? 'page' : undefined}
             >
-              <span class="more-sheet__icon"><Icon name={link.icon} size={20} /></span>
-              <span class="more-sheet__text">
-                <span class="more-sheet__label">{link.label}</span>
-                {link.desc && <span class="more-sheet__desc">{link.desc}</span>}
-              </span>
-              <Icon name="chevron-right" size={18} class="more-sheet__chevron" />
+              <span class="menu__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="menu__label">{link.label}</span>
+              <span class="menu__en" aria-hidden="true">{link.en}</span>
             </a>
           </li>
         ))
       }
-    </ul>
-
-    <p class="more-sheet__eyebrow">{t.nav.contactTitle}</p>
-    <ul class="more-sheet__group">
-      <li>
-        <a href={`mailto:${site.contact.email}`} class="more-sheet__row">
-          <span class="more-sheet__icon"><Icon name="mail" size={20} /></span>
-          <span class="more-sheet__text">
-            <span class="more-sheet__label">{site.contact.email}</span>
-          </span>
-        </a>
-      </li>
+    </ol>
+    <div class="menu__foot" style="--i:6">
+      <a href={`mailto:${site.contact.email}`}>
+        <Icon name="mail" size={16} />
+        {site.contact.email}
+      </a>
       {
         instagram && (
-          <li>
-            <a href={instagram.url} class="more-sheet__row" target="_blank" rel="noopener noreferrer">
-              <span class="more-sheet__icon"><Icon name="instagram" size={20} /></span>
-              <span class="more-sheet__text">
-                <span class="more-sheet__label">{instagram.handle}</span>
-                <span class="more-sheet__desc">Instagram</span>
-              </span>
-            </a>
-          </li>
+          <a href={instagram.url} target="_blank" rel="noopener noreferrer">
+            <Icon name="instagram" size={16} />
+            {instagram.handle}
+          </a>
         )
       }
-      <li>
-        <div class="more-sheet__row">
-          <span class="more-sheet__icon"><Icon name="map-pin" size={20} /></span>
-          <span class="more-sheet__text">
-            <span class="more-sheet__label">{site.contact.office}</span>
-            <span class="more-sheet__desc">{site.contact.officeHours}</span>
-          </span>
-        </div>
-      </li>
-    </ul>
+      <a href={url('/rss.xml')}>
+        <Icon name="rss" size={16} />
+        {t.announcements.rss}
+      </a>
+    </div>
   </div>
 </div>
 
 <script>
-  // 「更多」面板：開關、Escape 與點背景關閉、開啟時鎖背景捲動。
-  const toggle = document.querySelector<HTMLButtonElement>('[data-more-toggle]');
-  const sheet = document.querySelector<HTMLElement>('[data-more-sheet]');
-
-  if (toggle && sheet) {
+  // 全螢幕選單：開關、Escape 關閉、開啟時鎖背景捲動。
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
     const setOpen = (open: boolean) => {
-      sheet.classList.toggle('is-open', open);
+      menu.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      // inert 讓關閉的面板不會被鍵盤 tab 到，同時保留 CSS 動畫
-      if (open) sheet.removeAttribute('inert');
-      else sheet.setAttribute('inert', '');
+      document.documentElement.classList.toggle('menu-open', open);
+      if (open) menu.removeAttribute('inert');
+      else menu.setAttribute('inert', '');
       document.body.classList.toggle('is-scroll-locked', open);
-      if (open) sheet.querySelector<HTMLElement>('.more-sheet__close')?.focus();
+      if (open) menu.querySelector<HTMLElement>('.menu__close')?.focus();
     };
-
-    toggle.addEventListener('click', () => {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    sheet.querySelectorAll('[data-more-close]').forEach((el) =>
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('[data-menu-close]').forEach((el) =>
       el.addEventListener('click', () => {
         setOpen(false);
         toggle.focus();
       })
     );
-
-    sheet.addEventListener('click', (event) => {
+    menu.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
-
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && sheet.classList.contains('is-open')) {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
         setOpen(false);
         toggle.focus();
       }
     });
-
-    // 放大到桌機寬度時，殘留的開啟狀態要清掉
-    window.matchMedia('(min-width: 821px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
       if (event.matches) setOpen(false);
     });
   }

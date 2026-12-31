@@ -9,7 +9,7 @@ import { home } from './site';
 
 // 照片框最寬約 514px（container 1140px 扣掉 padding 與欄距後的一半），2x 螢幕約需 1040px
 const WIDTHS = [520, 780, 1040, 1280];
-export const HERO_PHOTO_SIZES = '(min-width: 1140px) 514px, 45vw';
+export const HERO_PHOTO_SIZES = '(min-width: 900px) 520px, 78vw';
 
 const files = import.meta.glob<ImageMetadata>('../assets/hero/*.{jpg,jpeg,png,webp}', {
   eager: true,

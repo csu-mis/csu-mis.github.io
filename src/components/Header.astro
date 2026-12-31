@@ -6,7 +6,6 @@ import Icon from './Icon.astro';
 
 const t = useTranslations();
 const { pathname } = Astro.url;
-
 const home = url('/');
 
 const links = [
@@ -18,7 +17,6 @@ const links = [
   { href: url('/about'), label: t.nav.about },
 ];
 
-// 窄螢幕沒有桌機導覽（改用底部分頁列），右上角放 IG 捷徑
 const instagram = site.social.find((item) => item.icon === 'instagram');
 
 // pathname 帶有 base，links 也已帶上，兩邊可直接比對
@@ -29,19 +27,20 @@ const isActive = (href: string) =>
 ---
 
 <header class="header" data-header>
-  <div class="container header__inner">
-    <a href={home} class="brand" aria-label={`${site.name} 首頁`}>
+  <div class="header__bar">
+    <a href={home} class="brand" aria-label={`${site.name} 首頁`} data-brand>
       <img
         class="brand__logo"
-        src={url("/logo.png")}
+        src={url('/images/brand/mis-logo-white.svg')}
         alt=""
-        width="44"
-        height="44"
+        width="40"
+        height="36"
         decoding="async"
+        data-brand-logo
       />
       <span class="brand__text">
-        <span class="brand__school">{site.school}</span>
         <span class="brand__name">{site.shortName}</span>
+        <span class="brand__tag">CSU · MIS · SA</span>
       </span>
     </a>
 
@@ -55,7 +54,11 @@ const isActive = (href: string) =>
                 class:list={['nav__link', { 'is-active': isActive(link.href) }]}
                 aria-current={isActive(link.href) ? 'page' : undefined}
               >
-                {link.label}
+                {/* 滑過時文字向上捲動換成第二行；只有第一行給輔助技術讀 */}
+                <span class="nav__roll">
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">{link.label}</span>
+                </span>
               </a>
             </li>
           ))
@@ -72,7 +75,8 @@ const isActive = (href: string) =>
           rel="noopener noreferrer"
           aria-label={`Instagram ${instagram.handle}`}
         >
-          <Icon name="instagram" size={22} />
+          <Icon name="instagram" size={18} />
+          <span class="header__social-text">{instagram.handle}</span>
         </a>
       )
     }
