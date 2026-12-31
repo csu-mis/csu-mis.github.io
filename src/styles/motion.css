@@ -1,65 +1,26 @@
 /* ==========================================================================
-   動畫：開場、進場、換頁過場、關鍵影格
-   所有動畫在 prefers-reduced-motion 時關閉（檔尾）。
+   動畫：首頁開場（唯一的大動作）、hero 進場、換頁過場
+   prefers-reduced-motion 時全部關閉（檔尾）。
    ========================================================================== */
 
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes line-grow { from { transform: scaleX(0); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes float { 50% { transform: translateY(-10px); } }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); } }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(110%) skewY(6deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100vh); } }
-@keyframes drift { 50% { transform: translate(6vmax, 4vmax) scale(1.08); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-.backdrop__orb--a { animation: drift 22s ease-in-out infinite; }
-.backdrop__orb--b { animation: drift 28s ease-in-out infinite reverse; }
+.js .reveal { opacity: 0; transition: opacity 0.6s var(--ease); }
+.js .reveal.is-visible { opacity: 1; }
 
-/* --------------------------------------------------------------------------
-   捲動進場：只有 JS 可用時才先隱藏
-   -------------------------------------------------------------------------- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  filter: blur(4px);
-  transition: opacity 0.8s var(--ease), transform 0.9s var(--ease), filter 0.8s var(--ease);
-  transition-delay: calc(var(--stagger, 0) * 90ms);
-}
-.js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
-
-/* 內頁標頭進場 */
-.page-header .eyebrow,
-.page-header h1,
-.page-header .section-lead { animation: fade-up 0.9s var(--ease) both; }
-.page-header h1 { animation-delay: 0.08s; }
-.page-header .section-lead { animation-delay: 0.16s; }
-
-/* --------------------------------------------------------------------------
-   首頁 hero 進場：開場動畫播放中先不動，播完（或不播）才開始
-   -------------------------------------------------------------------------- */
+/* 首頁 hero：開場動畫播放時先暫停，系徽開始飛時才接著進場 */
 .hero__line > span { display: inline-block; }
-.js [data-hero-in] { animation: fade-up 0.9s var(--ease) both; animation-delay: calc(0.1s + var(--d, 0) * 0.09s); }
-.js .hero__line[data-hero-in] { animation: none; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.js .hero__line[data-hero-in] > span { animation: rise-in 1s var(--ease) both; animation-delay: calc(0.1s + var(--d, 0) * 0.09s); }
-html.js:not(.intro-play):not(.intro-done) .hero__visual { animation: fade-up 1.2s var(--ease) 0.2s both; }
-
+.js [data-hero-in] { animation: fade-in 0.7s var(--ease) both; animation-delay: calc(0.05s + var(--d, 0) * 0.08s); }
+.js .hero__line[data-hero-in] { animation: none; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.js .hero__line[data-hero-in] > span { animation: rise-in 0.8s var(--ease) both; animation-delay: calc(0.05s + var(--d, 0) * 0.08s); }
 html.intro-play [data-hero-in],
 html.intro-play .hero__line[data-hero-in] > span { animation-play-state: paused; }
-html.intro-play .hero__logo { opacity: 0; }
 html.intro-play.intro-leaving [data-hero-in],
 html.intro-play.intro-leaving .hero__line[data-hero-in] > span { animation-play-state: running; }
+html.intro-play .hero__logo { opacity: 0; }
 
-/* --------------------------------------------------------------------------
-   開場動畫
-   -------------------------------------------------------------------------- */
+/* 開場動畫：寶藍底，白色系徽分段組合 */
 .intro { display: none; }
 html.intro-play .intro {
   display: grid;
@@ -67,90 +28,51 @@ html.intro-play .intro {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: var(--ink);
+  background: var(--blue);
+  color: #fff;
   cursor: pointer;
 }
-.intro__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(124, 92, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(124, 92, 255, 0.12) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 60%);
-  animation: fade-up 1s ease both;
-}
-.intro__scan {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 30vh;
-  background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.08), transparent);
-  animation: scan 2.4s cubic-bezier(.6, 0, .4, 1) both;
-}
-.intro__stage { position: relative; display: grid; justify-items: center; gap: var(--space-6); }
-.intro__logo-wrap { width: min(46vmin, 360px); color: #fff; will-change: transform; }
+.intro__stage { display: grid; justify-items: center; gap: var(--space-5); }
+.intro__logo-wrap { width: min(46vmin, 340px); will-change: transform; }
 .intro__logo { width: 100%; height: auto; overflow: visible; }
 .intro__logo [data-part] { transform-box: fill-box; transform-origin: center; }
 html.intro-play .intro__logo [data-part] { opacity: 0; }
 .intro__outline path {
   fill: none;
-  stroke: var(--cyan);
-  stroke-width: 5;
+  stroke: #fff;
+  stroke-width: 2.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9));
 }
-.intro__text {
-  font-family: var(--font-mono);
-  font-size: clamp(0.65rem, 2.4vw, 0.85rem);
-  letter-spacing: 0.32em;
-  color: var(--text-2);
-  white-space: nowrap;
-  opacity: 0;
-}
-.intro__bar { width: min(220px, 50vw); height: 2px; background: rgba(255, 255, 255, 0.08); border-radius: 2px; overflow: hidden; }
-.intro__bar i { display: block; height: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--violet); }
+.intro__text { font-size: clamp(0.9rem, 3.4vw, 1.1rem); font-weight: 700; letter-spacing: 0.12em; opacity: 0; }
+.intro__bar { width: min(180px, 46vw); height: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.intro__bar i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
 .intro__skip {
   position: absolute;
   right: clamp(1rem, 4vw, 2.5rem);
   bottom: calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-bottom));
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  color: var(--text-2);
-  transition: color var(--duration), border-color var(--duration);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: #fff;
 }
-.intro__skip:hover { color: #fff; border-color: var(--violet); }
+.intro__skip:hover { background: #fff; color: var(--blue); }
 
-/* --------------------------------------------------------------------------
-   換頁過場（跨文件 View Transitions；Chrome / Edge / Safari 18.2+，其他瀏覽器直接換頁）
-   頁首、dock 與目前頁面的發光膠囊有各自的 view-transition-name，換頁時會滑動接續。
-   -------------------------------------------------------------------------- */
+/* 換頁過場（跨文件 View Transitions；不支援的瀏覽器直接換頁）
+   頁首、dock 固定不動，目前頁面的藍色底線會滑到新位置。 */
 @view-transition { navigation: auto; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(20px); } }
+::view-transition-old(root) { animation: vt-out 0.25s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.45s cubic-bezier(0, 0, .2, 1) 0.08s both; }
+::view-transition-group(nav-line),
+::view-transition-group(dock-line) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 
-@keyframes vt-out { to { opacity: 0; transform: translateY(-24px) scale(0.985); filter: blur(8px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(40px) scale(0.985); filter: blur(8px); } }
-@keyframes vt-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-
-::view-transition-old(root) { animation: vt-out 0.35s cubic-bezier(.4, 0, 1, 1) both; }
-::view-transition-new(root) { animation: vt-in 0.6s cubic-bezier(0, 0, .2, 1) 0.12s both; }
-::view-transition-group(nav-pill),
-::view-transition-group(dock-pill) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(.34, 1.3, .64, 1); }
-
-/* --------------------------------------------------------------------------
-   減少動態
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .js .reveal { opacity: 1; transform: none; filter: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; }
   @view-transition { navigation: none; }
 }

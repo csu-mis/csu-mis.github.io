@@ -36,9 +36,8 @@ const calendars = [
 ---
 
 <BaseLayout title={t.calendar.title} description={t.calendar.lead}>
-  <header class="page-header" data-ghost="CALENDAR">
+  <header class="page-header">
     <div class="container">
-      <p class="eyebrow">Calendar</p>
       <h1>{t.calendar.title}</h1>
       <p class="section-lead">{t.calendar.lead}</p>
     </div>
@@ -101,7 +100,6 @@ const calendars = [
     <div class="container section--tight section--flush-top">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Campus Events</p>
           <h2 id="campus-events-heading" class="section-title">{t.calendar.eventsTitle}</h2>
           <p class="section-lead">
             {toPhrases(t.calendar.eventsLead).map((phrase) => <span class="phrase">{phrase}</span>)}

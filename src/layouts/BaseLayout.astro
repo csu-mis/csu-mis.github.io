@@ -104,13 +104,6 @@ const fullTitle = pageTitle(title);
 
   <body>
     <slot name="intro" />
-    <div class="backdrop" aria-hidden="true">
-      <div class="backdrop__grid"></div>
-      <div class="backdrop__orb backdrop__orb--a"></div>
-      <div class="backdrop__orb backdrop__orb--b"></div>
-      <div class="backdrop__spot" data-spot></div>
-      <div class="backdrop__noise"></div>
-    </div>
     <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
     <Header />
     <main id="main">

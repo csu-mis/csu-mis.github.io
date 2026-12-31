@@ -26,9 +26,8 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
 ---
 
 <BaseLayout title={t.about.title} description={about.mission.slice(0, 150)}>
-  <header class="page-header" data-ghost="ABOUT">
+  <header class="page-header">
     <div class="container">
-      <p class="eyebrow">About us</p>
       <h1>{t.about.title}</h1>
       <p class="section-lead">{t.about.lead}</p>
     </div>
@@ -37,7 +36,7 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
   <!-- 使命 -->
   <section class="section--tight" aria-labelledby="mission">
     <div class="container">
-      <div class="mission reveal">
+      <div class="mission">
         <div class="mission__label">
           <Icon name="target" size={22} />
           <h2 id="mission">{t.about.missionTitle}</h2>
@@ -50,9 +49,8 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
   <!-- 組織架構 -->
   <section class="section--tight section--flush-top" aria-labelledby="structure">
     <div class="container">
-      <p class="eyebrow">Structure</p>
       <h2 id="structure" class="section-title">{t.about.structureTitle}</h2>
-      <div class="table-scroll reveal">
+      <div class="table-scroll">
         <table class="structure__table">
           <caption class="visually-hidden">系學會各部門與職掌對照表</caption>
           <thead>
@@ -104,10 +102,9 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
   <!-- 沿革 -->
   <section class="section--tight" aria-labelledby="history">
     <div class="container">
-      <p class="eyebrow">History</p>
       <h2 id="history" class="section-title">{t.about.historyTitle}</h2>
 
-      <ol class="timeline reveal">
+      <ol class="timeline">
         {
           about.history.map((item) => (
             <li class="timeline__item">
@@ -126,10 +123,9 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
   <!-- 常見問題 -->
   <section class="section--flush" aria-labelledby="faq">
     <div class="container">
-      <p class="eyebrow">FAQ</p>
       <h2 id="faq" class="section-title">常見問題</h2>
 
-      <div class="faq reveal">
+      <div class="faq">
         {
           about.faq.map((item, index) => (
             <details class="faq__item" open={index === 0}>
@@ -148,9 +144,8 @@ type SocialIcon = 'instagram' | 'facebook' | 'threads' | 'github';
   <!-- 聯絡 -->
   <section class="section--tight" id="contact" aria-labelledby="contact-heading">
     <div class="container">
-      <div class="contact reveal">
+      <div class="contact">
         <div class="contact__intro">
-          <p class="eyebrow">Contact</p>
           <h2 id="contact-heading" class="section-title">{t.about.contactTitle}</h2>
           <p class="section-lead">{site.name}</p>
         </div>

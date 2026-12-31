@@ -72,7 +72,7 @@ const menuActive = [url('/documents'), url('/about')].some(isActive);
 <div class="menu" id="site-menu" data-menu inert role="dialog" aria-modal="true" aria-label={t.nav.menu}>
   <div class="menu__inner">
     <div class="menu__head">
-      <p class="menu__eyebrow">// Menu</p>
+      <p class="menu__title">{t.nav.menu}</p>
       <button type="button" class="menu__close" aria-label={t.nav.close} data-menu-close>
         <Icon name="close" size={22} />
       </button>
@@ -86,9 +86,7 @@ const menuActive = [url('/documents'), url('/about')].some(isActive);
               class="menu__link"
               aria-current={isActive(link.href) ? 'page' : undefined}
             >
-              <span class="menu__num">{String(i + 1).padStart(2, '0')}</span>
               <span class="menu__label">{link.label}</span>
-              <span class="menu__en" aria-hidden="true">{link.en}</span>
             </a>
           </li>
         ))

@@ -35,9 +35,8 @@ const heading = `${termLabel(term.term)}${t.officers.title}`;
   title={heading}
   description={`${termLabel(term.term)}${term.years ? `（${term.years}）` : ''}系學會幹部名單。${term.summary}`}
 >
-  <header class="page-header" data-ghost="ARCHIVE">
+  <header class="page-header">
     <div class="container">
-      <p class="eyebrow">{termLabel(term.term)} · Archive</p>
       <h1>{heading}</h1>
       <p class="section-lead">
         {term.years ? `任期 ${term.years}。` : ''}{t.officers.lead}

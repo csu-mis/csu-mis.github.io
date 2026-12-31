@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OfficerRoster from '../components/OfficerRoster.astro';
-import { CURRENT_TERM, getTerms, termLabel } from '../lib/officers';
+import { CURRENT_TERM, getTerms } from '../lib/officers';
 import { useTranslations } from '../i18n';
 
 const t = useTranslations();
@@ -18,10 +18,9 @@ if (!term) {
 }
 ---
 
-<BaseLayout title={t.officers.title} description={`${termLabel(term.term)}${t.officers.lead}`}>
-  <header class="page-header" data-ghost="TEAM">
+<BaseLayout title={t.officers.title} description={t.officers.lead}>
+  <header class="page-header">
     <div class="container">
-      <p class="eyebrow">{termLabel(term.term)} · Team</p>
       <h1>{t.officers.title}</h1>
       <p class="section-lead">{t.officers.lead}</p>
     </div>

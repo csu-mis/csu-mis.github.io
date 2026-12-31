@@ -15,18 +15,9 @@ const links = [
   { href: url('/documents'), label: t.nav.documents },
   { href: url('/about'), label: t.nav.about },
 ];
-const word = 'CSU MIS STUDENT ASSOCIATION';
 ---
 
 <footer class="footer">
-  <div class="footer__marquee" aria-hidden="true">
-    <div class="footer__marquee-track">
-      {Array.from({ length: 4 }).map(() => (
-        <span>{word}<i>✦</i></span>
-      ))}
-    </div>
-  </div>
-
   <div class="container footer__grid">
     <div class="footer__brand">
       <img
@@ -39,7 +30,7 @@ const word = 'CSU MIS STUDENT ASSOCIATION';
         decoding="async"
       />
       <p class="footer__name">{site.name}</p>
-      <p class="footer__meta">{site.englishName} · {site.termLabel}</p>
+      <p class="footer__meta">{site.englishName}</p>
       <a class="footer__replay" href={url('/') + '?intro'}>
         <Icon name="sparkles" size={14} />
         重播開場動畫
